@@ -1,0 +1,95 @@
+/*Resetting the browser default styles*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/*Setting the background color and font for the entire page*/
+body {
+    background-color: hsl(30, 38%, 92%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: sans-serif; 
+}
+.card-container {
+  background-color: white;
+  display: flex;
+  max-width: 600px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/*Make both sides take up 50% of the card*/
+.product-image,
+.product-content {
+  flex: 1;
+}
+
+/*Ensure the image fills its container perfectly*/
+.product-image img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover; /* This stops the image from looking stretched */
+}
+
+/* Add space around the text so it's not touching the edges */
+.product-content {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Update the main fonts to the ones we just added */
+body{
+font-family: 'Montserrat', sans-serif;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+}
+
+/* style the prices */
+.price-container{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.current-price {
+  font-size: 32px;
+  font-weight: 700;
+  color: hsl(158, 36%, 37%);
+}
+.old-price {
+  font-size: 14px;
+  color: hsl(228, 12%, 48%);
+  text-decoration: line-through;
+}
+.add-btn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.cart-icon{
+  width: 15px;
+  height: 15px;
+}
+/* When the screen is maller than 600px (like a phone) */
+@media (max-width: 600px) {
+  .card-container {
+    flex-direction: column;
+    margin: 20px;
+    max-width: 343px;
+  }
+  .product-image img {
+    height: 240px; 
+    padding: 24ppx;/* Give the image a fixed height on mobile */
+  }
+}
